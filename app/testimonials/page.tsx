@@ -1,42 +1,57 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
 import { CallBand } from "@/components/CallBand";
-import { Img } from "@/components/Img";
-import { Pending } from "@/components/Pending";
+import { ReviewCard } from "@/components/Reviews";
 import { WhatsAppIcon } from "@/components/icons";
-import { photos, waLink } from "@/lib/site";
+import { press, reviews, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Reviews",
-  description: "What clients say about Sam's Services in Placencia and Southern Belize.",
+  description: "What clients and the press say about Sam's Services in Placencia and Southern Belize.",
 };
 
 export default function TestimonialsPage() {
   return (
     <>
-      <PageHead eyebrow="Reviews" title="In our clients' words" lede="Real reviews from real clients only. We are collecting them now." />
+      <PageHead eyebrow="Reviews" title="In our clients' words" lede="Real recommendations from real clients, copied word for word from Facebook." />
       <section className="section" style={{ paddingTop: 40 }}>
-        <div className="wrap split">
-          <div className="review-empty">
-            <Pending block>3 to 6 client reviews, with name (or initials) and town, and permission to publish</Pending>
-            <h3>Reviews are on the way</h3>
-            <p>
-              We would rather show nothing than show something made up. Once clients have shared their experience, their words will appear here.
-            </p>
-            <p>Have you worked with Sam? A few lines on WhatsApp would mean a lot.</p>
+        <div className="wrap">
+          <div className="reviews">
+            {reviews.map((r) => (
+              <ReviewCard key={r.name} r={r} />
+            ))}
+          </div>
+          <div className="review-ask">
+            <p>Worked with Sam? A few lines on WhatsApp helps the next client decide.</p>
+            <a href={waLink("Hi Sam, here is a short review of the work you did for me: ")} target="_blank" rel="noopener" className="btn btn--wa">
+              <WhatsAppIcon /> Send a review
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--navy">
+        <div className="wrap">
+          <div className="section__head">
             <div>
-              <a href={waLink("Hi Sam, here is a short review of the work you did for me: ")} target="_blank" rel="noopener" className="btn btn--wa">
-                <WhatsAppIcon /> Send a review
-              </a>
+              <p className="eyebrow eyebrow--light">In the news</p>
+              <h2 className="section__title" style={{ marginTop: 14 }}>
+                Featured in the press
+              </h2>
             </div>
           </div>
-          <figure className="job" style={{ margin: 0 }}>
-            <Img photo={photos.awardCrop} sizes="(min-width: 1040px) 45vw, 100vw" />
-            <figcaption>
-              <span className="job__trade">Recognition</span>
-              <span className="job__cap">Sam with the Award of Appreciation presented to Sam&rsquo;s Services</span>
-            </figcaption>
-          </figure>
+          <div className="press">
+            {press.map((p) => (
+              <article key={p.outlet} className="press__item">
+                <p className="press__meta">
+                  <strong>{p.outlet}</strong> &middot; {p.date}
+                </p>
+                <h3 className="press__title">{p.title}</h3>
+                <blockquote className="press__quote">&ldquo;{p.quote}&rdquo;</blockquote>
+                <p className="press__by">{p.quoteBy}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
       <CallBand />

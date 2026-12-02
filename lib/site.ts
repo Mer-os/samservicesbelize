@@ -20,6 +20,8 @@ export const site = {
   email: null as string | null,
   hours: null as string | null,
   yearsInBusiness: null as number | null,
+  owner: "Samuel Ack",
+  facebookName: "Sam's Services & Repairs",
 };
 
 
@@ -86,7 +88,83 @@ export const photos = {
     caption: "Award of Appreciation to Sam's Services",
     trade: "Recognition",
   },
+  brownVanity: {
+    src: "/images/brown-bath-vanity.webp",
+    width: 1080,
+    height: 816,
+    alt: "Renovated bathroom with a wood vanity, black and white tile and a corner tub",
+    caption: "Bathroom renovation: new vanity, tile and corner tub",
+    trade: "Renovation",
+  },
+  brownTub: {
+    src: "/images/brown-bath-tub.webp",
+    width: 1013,
+    height: 1800,
+    alt: "Corner tub surrounded by black and white checkerboard tile and dark grey wall tile",
+    caption: "Corner tub, tiled surround and fixtures",
+    trade: "Plumbing & tiling",
+  },
+  brownLaundry: {
+    src: "/images/brown-laundry-1.webp",
+    width: 819,
+    height: 1800,
+    alt: "New laundry area with hardwood sink cabinet, tiled wall and washer hookups",
+    caption: "Laundry corner: sink cabinet, plumbing and washer hookups",
+    trade: "Plumbing",
+  },
+  brownClient: {
+    src: "/images/brown-client.webp",
+    width: 819,
+    height: 1800,
+    alt: "Homeowner Connie Brown smiling beside her new stacked washer and dryer",
+    caption: "Connie Brown with her finished laundry room",
+    trade: "Happy client",
+  },
+  brownCheck: {
+    src: "/images/brown-sam-check.webp",
+    width: 819,
+    height: 1800,
+    alt: "Sam checking a wall-mounted control beside the new stacked washer and dryer",
+    caption: "Sam's final check before handover",
+    trade: "Electrical",
+  },
 } satisfies Record<string, Photo>;
+
+// Real reviews, copied word for word from public Facebook recommendations.
+export type Review = { name: string; date: string; source: string; text: string; highlight: string };
+export const reviews: Review[] = [
+  {
+    name: "Yumiko Sheppard",
+    date: "June 2023",
+    source: "Facebook recommendation",
+    highlight: "Sam was very professional for the whole process.",
+    text: "Sam was very professional for the whole process. I needed 2ACs to be replaced for my guests. Since I was not there, we did all the communication via WhatsApp chat. He explained the situation and my options in an easy-to-understand way and answered all the questions I asked quickly. Because of that and also with a good reference I received from a friend, I could hire him at ease. He gave me a clear estimate with work desctipton and payment information. The work was done as scheduled and in a quick and professional manner, then he sent me pictures. Good work! I highly recommend him!",
+  },
+  {
+    name: "Christopher Aikman",
+    date: "October 2025",
+    source: "Facebook recommendation",
+    highlight: "Definitely use them again. Great group of guys.",
+    text: "they were on time and work consistently. Took care of all the details and made sure the AC was working efficiently. cleaned up afterwards. Definitely use them again. Great group of guys.",
+  },
+];
+
+export const press = [
+  {
+    outlet: "Hot Off The Press - Belize",
+    date: "July 2025",
+    title: "Entrepreneur Spotlight: Sams Services & Repairs, Inspiring and Investing in the next Generation Through Hard Work and Self-Reliance",
+    quote: "I've always believed entrepreneurship is the only true path to independence. And when I see Gary's skills and drive, I know he's capable of building something even bigger than what I've started.",
+    quoteBy: "Samuel Ack",
+  },
+  {
+    outlet: "Maya Culture-Belize",
+    date: "July 2022",
+    title: "Samuel Ack, the Maya youth who grew up knowing what hard-work means",
+    quote: "Samuel a proud Maya elevating what being Maya means!",
+    quoteBy: "Maya Culture-Belize",
+  },
+];
 
 export type Service = {
   slug: string;

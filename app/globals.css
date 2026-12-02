@@ -1581,3 +1581,171 @@ fieldset.field {
   color: inherit;
   opacity: 0.55;
 }
+
+/* Reviews */
+.reviews {
+  display: grid;
+  gap: 16px;
+}
+.review {
+  margin: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+}
+.review__mark {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 88px;
+  line-height: 0.6;
+  height: 34px;
+  color: var(--tan);
+}
+.review blockquote {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.review__lead {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(26px, 5.5vw, 34px);
+  line-height: 1.05;
+  color: var(--navy);
+}
+.review__text {
+  color: #2b2f45;
+  font-size: 17px;
+}
+.review__by {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+}
+.review__by span {
+  color: var(--muted);
+}
+.review-ask {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  color: var(--muted);
+}
+
+/* Press */
+.press {
+  display: grid;
+  gap: 1px;
+  background: var(--line-dark);
+  border: 1px solid var(--line-dark);
+}
+.press__item {
+  background: var(--navy);
+  padding: 26px 22px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.press__meta {
+  color: var(--tan-soft);
+  font-size: 15px;
+}
+.press__meta strong {
+  color: var(--white);
+}
+.press__title {
+  font-size: 26px;
+  line-height: 1.05;
+}
+.press__quote {
+  margin: 0;
+  font-size: 18px;
+  color: var(--muted-light);
+}
+.press__by {
+  font-size: 14px;
+  color: var(--tan-soft);
+}
+
+/* About extras */
+.pullquote {
+  margin: 8px 0 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--tan);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(24px, 5vw, 30px);
+  line-height: 1.12;
+  color: var(--navy);
+}
+.pullquote cite {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--body);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--muted);
+}
+.facts.facts--light {
+  grid-template-columns: 1fr 1fr;
+  background: var(--line);
+  border-color: var(--line);
+}
+.facts--light .fact {
+  background: var(--white);
+}
+.facts--light .fact__k {
+  color: var(--tan-ink);
+}
+
+/* Featured project */
+.project {
+  display: grid;
+  gap: 24px;
+}
+.project__wide img {
+  aspect-ratio: 4 / 3;
+}
+.gallery--four .job img {
+  aspect-ratio: 9 / 16;
+}
+
+@media (min-width: 700px) {
+  .reviews {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .press {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery--four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1040px) {
+  .review {
+    padding: 40px 36px 32px;
+  }
+  .press__item {
+    padding: 40px 36px;
+  }
+  .project {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 56px;
+    align-items: end;
+  }
+  .gallery--four .job:nth-child(3n + 2) {
+    margin-top: 0;
+  }
+}

@@ -3,7 +3,8 @@ import { CallBand } from "@/components/CallBand";
 import { Img } from "@/components/Img";
 import { Pending } from "@/components/Pending";
 import { ArrowIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
-import { photos, services, site, waLink } from "@/lib/site";
+import { photos, reviews, services, site, waLink } from "@/lib/site";
+import { ReviewCard } from "@/components/Reviews";
 
 const clients = [
   { t: "Homeowners", d: "Repairs, upgrades and the jobs that can't wait." },
@@ -123,10 +124,10 @@ export default function Home() {
           <div>
             <p className="eyebrow eyebrow--light">Who you&rsquo;re calling</p>
             <p className="meet__quote" style={{ marginTop: 18 }}>
-              A Placencia business, run by Sam. Call, and you are talking to the person who does the work.
+              Samuel Ack built Sam&rsquo;s Services on the Placencia peninsula, and still does the work himself.
             </p>
             <p className="meet__body">
-              Sam&rsquo;s Services was recognised with an Award of Appreciation for its work in the community. Ask anyone who has had the AC die in August: what matters is someone who picks up, shows up and gets it done.
+              Sam is a proud Maya entrepreneur who grew up knowing what hard work means. Today his son Gary is following in his footsteps, and the business has been featured by Maya Culture-Belize and Hot Off The Press - Belize. It has also received an Award of Appreciation for its work.
             </p>
             <div style={{ marginTop: 16 }}>
               <Pending block>Who presented the award, and when</Pending>
@@ -164,6 +165,25 @@ export default function Home() {
         <div className="wrap">
           <div className="section__head">
             <div>
+              <p className="eyebrow">Reviews</p>
+              <h2 className="section__title" style={{ marginTop: 14 }}>
+                In their words
+              </h2>
+            </div>
+            <p className="section__intro">Recommendations left for Sam&rsquo;s Services on Facebook, copied word for word.</p>
+          </div>
+          <div className="reviews">
+            {reviews.map((r) => (
+              <ReviewCard key={r.name} r={r} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--sand">
+        <div className="wrap">
+          <div className="section__head">
+            <div>
               <p className="eyebrow">How it works</p>
               <h2 className="section__title" style={{ marginTop: 14 }}>
                 Simple as a phone call
@@ -190,7 +210,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--sand">
+      <section className="section">
         <div className="wrap">
           <div className="section__head">
             <div>
